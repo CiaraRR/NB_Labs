@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills Demo 1 · Part 2 — Mock | Café Till</title>
+<style>
+:root{color-scheme:light;--ink:#183347;--navy:#15334b;--teal:#006b62;--line:#c8d8df;--paper:#fff;--mist:#eef5f7}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header{background:var(--navy);color:white;padding:2rem 1rem}header p{margin:0}.wrap{max-width:62rem;margin:auto}
+h1,h2,h3{line-height:1.2}h1{margin:.45rem 0}h2{margin-top:0}h3{margin-bottom:.5rem}
+main{padding:1rem}.bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 1rem;padding:1.25rem}
+button{font:inherit;font-weight:650;background:var(--teal);color:white;border:0;border-radius:6px;padding:.5rem .8rem;cursor:pointer}
+.badge{font-size:.9rem;color:#365669}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+label{display:block;font-weight:600}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin:.35rem 0 .7rem;padding:.55rem;border:1px solid #94acba;border-radius:5px;background:white;color:inherit;font:inherit}
+textarea{resize:vertical;min-height:5rem}textarea.code{min-height:17rem;font-family:monospace;tab-size:4}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e5f1f1}td input{margin:0!important}code,pre{background:#edf4f7;color:#123e58}code{padding:.08rem .25rem}pre{padding:.75rem;overflow:auto}
+ol li{margin-bottom:.6rem}.scroll{overflow-x:auto}.dictionary{min-width:38rem}
+.test{border-top:1px solid var(--line);margin-top:1rem;padding-top:.3rem}.test p{margin-top:0}.check{font-weight:400;margin:.45rem 0}
+.print-value,.stamp{display:none}.note{border-left:4px solid var(--teal);padding-left:.8rem}
+@media(max-width:620px){.grid{grid-template-columns:1fr}section{padding:1rem}}
+@media print{body,header,section{background:white;color:black}header,main{padding:0}section{border:0;border-radius:0;padding:0;margin:.5cm 0}.bar,button,input:not([type=checkbox]),textarea,select{display:none!important}
+.print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1.4em;border-bottom:1px solid #aaa;margin:.12rem 0 .4rem}
+.code-value{font:9pt/1.35 monospace}.table-value{margin:0;border:0}.stamp{display:block}.grid{gap:.5rem}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p>Programming and Design Principles · 5N2927</p>
+<h1>Skills Demo 1 · Part 2 — Mock</h1>
+<p>The Daily Grind Coffee Shop · Java cashier till</p>
+</div></header>
+<main class="wrap">
+<p class="bar"><a href="index.html">← Back to NB Labs</a></p>
+<div class="bar"><button type="button" id="print">Print / Save as PDF</button><button type="button" id="download">Download completed worksheet</button><span id="status" class="badge" role="status">Your edits stay on this device.</span></div>
+<form id="worksheet">
+<section aria-labelledby="task">
+<h2 id="task">1. Student and task</h2>
+<div class="grid">
+<label>Student name<input name="student" autocomplete="name"></label>
+<label>Java class name<input name="class" placeholder="CafeTill"></label>
+</div>
+<p>Build a till for <strong>The Daily Grind Coffee Shop</strong>. The cashier takes an order, accepts payment, and can start another order. When the day ends, the cashier can choose to display the total items sold and the day’s takings.</p>
+<table>
+<thead><tr><th scope="col">Code</th><th scope="col">Product</th><th scope="col">Unit price</th></tr></thead>
+<tbody><tr><td>1</td><td>Coffee</td><td>€2.50</td></tr><tr><td>2</td><td>Sandwich</td><td>€4.75</td></tr><tr><td>3</td><td>Muffin</td><td>€2.25</td></tr><tr><td>0</td><td>Checkout</td><td></td></tr></tbody>
+</table>
+<h3>Build along in one Java file</h3><p>Keep working in <code>CafeTill.java</code>. Add one step at a time, run it, and check the result before moving on. Comments in capitals show where you will add code later.</p></section>
+<section><h2>Step 1 · Print the shop name and menu</h2><p>Create <code>CafeTill.java</code> and paste this starter. <code>Scanner</code> reads keyboard input. <code>nextInt()</code> reads a whole number. The two imports let Java find the tools for input and money formatting.</p>
+<pre><code>import java.util.Scanner;
+import java.text.DecimalFormat;
+
+public class CafeTill {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        DecimalFormat euros = new DecimalFormat(&quot;€0.00&quot;);
+
+        System.out.println(&quot;==============================&quot;);
+        System.out.println(&quot;  THE DAILY GRIND COFFEE SHOP&quot;);
+        System.out.println(&quot;==============================&quot;);
+
+        // START ORDERS
+        System.out.printf(&quot;%-16s %8s%n&quot;, &quot;1. Coffee&quot;, euros.format(2.50));
+        System.out.printf(&quot;%-16s %8s%n&quot;, &quot;2. Sandwich&quot;, euros.format(4.75));
+        System.out.printf(&quot;%-16s %8s%n&quot;, &quot;3. Muffin&quot;, euros.format(2.25));
+        System.out.println(&quot;0. Checkout&quot;);
+        System.out.print(&quot;Product code: &quot;);
+        int code = keyboard.nextInt();
+
+        // AFTER PRODUCT CODE
+        System.out.println(&quot;You entered &quot; + code);
+        // CLOSE TILL
+    }
+}</code></pre>
+<h3>New learning · Format output with printf</h3>
+<pre><code>DecimalFormat euros = new DecimalFormat("€0.00");
+System.out.printf("%-15s %8s%n", "Coffee", euros.format(2.50));</code></pre>
+<table><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>%</code></td><td>Starts a formatting instruction.</td></tr>
+<tr><td><code>%-15s</code></td><td><code>-</code> aligns left, <code>15</code> is the minimum width, and <code>s</code> displays text.</td></tr>
+<tr><td><code>%8s</code></td><td>Displays text right-aligned in a field at least 8 characters wide.</td></tr>
+<tr><td><code>%d</code></td><td>Displays a whole number, such as the number of items sold.</td></tr>
+<tr><td><code>%n</code></td><td>Starts a new line.</td></tr>
+</tbody></table>
+<p class="note"><code>DecimalFormat</code> displays the euro sign and two decimal places. <code>printf</code> aligns the fields. Try changing <code>%-15s</code> to <code>%15s</code> and observe what moves.</p>
+
+<p><strong>Run it.</strong> Enter <code>2</code>. You should see <code>You entered 2</code>.</p></section>
+<section><h2>Step 2 · Repeat the menu and select a product</h2><p>Replace <code>// START ORDERS</code> with this block. Indent the existing menu and product input so they sit inside the new <code>while</code> loop.</p>
+<pre><code>int orderItems = 0;
+double orderTotal = 0.00;
+
+while (true) {</code></pre>
+<p>Replace <code>// AFTER PRODUCT CODE</code> and the <code>You entered</code> line with this block. Its last brace closes the product loop.</p>
+<pre><code>    if (code == 0) {
+        break;
+    }
+
+    String product;
+    double unitPrice;
+
+    switch (code) {
+        case 1:
+            product = &quot;Coffee&quot;;
+            unitPrice = 2.50;
+            break;
+        case 2:
+            product = &quot;Sandwich&quot;;
+            unitPrice = 4.75;
+            break;
+        case 3:
+            product = &quot;Muffin&quot;;
+            unitPrice = 2.25;
+            break;
+        default:
+            System.out.println(&quot;Invalid choice&quot;);
+            continue;
+    }
+
+    // ADD PRODUCT
+    System.out.println(&quot;Selected: &quot; + product);
+}
+// CHECKOUT</code></pre>
+<p><code>while (true)</code> repeats the menu. Entering <code>0</code> runs the <code>break</code> outside the switch, which exits the loop. A <code>break</code> inside the switch ends that case. <code>continue</code> skips the rest of this pass through the loop and returns to the menu.</p><p><strong>Run it.</strong> Enter <code>2</code>, then <code>9</code>, then <code>0</code>. Expect “Selected: Sandwich”, “Invalid choice”, then the program ends.</p></section>
+<section><h2>Step 3 · Ask for quantity and add to the total</h2><p>Replace <code>// ADD PRODUCT</code> and the <code>Selected:</code> line with this block. Keep it inside the product loop, below the switch.</p>
+<pre><code>System.out.print(&quot;Quantity for &quot; + product + &quot;: &quot;);
+int quantity = keyboard.nextInt();
+
+while (quantity &lt; 1) {
+    System.out.print(&quot;Enter a quantity of 1 or more: &quot;);
+    quantity = keyboard.nextInt();
+}
+
+double lineTotal = unitPrice * quantity;
+orderItems += quantity;
+orderTotal += lineTotal;
+System.out.printf(&quot;%d x %-12s %8s%n&quot;, quantity, product, euros.format(lineTotal));
+System.out.println(&quot;Order so far: &quot; + euros.format(orderTotal));</code></pre>
+<p>The quantity loop keeps asking until the number is at least 1. <code>*</code> multiplies the price by the quantity. <code>+=</code> adds to the previous value. The order figures were declared before the loop so they keep their values as items are added.</p><p><strong>Run it.</strong> Choose Coffee and enter quantity <code>0</code>, then <code>2</code>. Add one sandwich. The running total should show €9.75.</p></section>
+<section><h2>Step 4 · Take payment and print a receipt</h2><p>Replace <code>// CHECKOUT</code> with this block. It goes after the product loop.</p>
+<pre><code>if (orderItems == 0) {
+    System.out.println(&quot;Order is empty. No payment needed.&quot;);
+} else {
+    System.out.println(&quot;Amount due: &quot; + euros.format(orderTotal));
+    System.out.print(&quot;Enter payment in euros: &quot;);
+    double paid = keyboard.nextDouble();
+
+    while (paid &lt; orderTotal) {
+        System.out.print(&quot;Payment too low. Enter the full amount: &quot;);
+        paid = keyboard.nextDouble();
+    }
+
+    double change = paid - orderTotal;
+    System.out.println(&quot;=== THE DAILY GRIND RECEIPT ===&quot;);
+    System.out.printf(&quot;%-16s %8d%n&quot;, &quot;Items sold&quot;, orderItems);
+    System.out.printf(&quot;%-16s %8s%n&quot;, &quot;Total&quot;, euros.format(orderTotal));
+    System.out.printf(&quot;%-16s %8s%n&quot;, &quot;Paid&quot;, euros.format(paid));
+    System.out.printf(&quot;%-16s %8s%n&quot;, &quot;Change&quot;, euros.format(change));
+    // RECORD SALE
+}
+// NEXT ORDER</code></pre>
+<p>The <code>if</code> skips payment if nothing was sold. <code>nextDouble()</code> reads an amount such as <code>10.00</code>. Each retry replaces the full payment. Change is payment minus the order total.</p><p><strong>Run it.</strong> Order two coffees and a sandwich, then choose <code>0</code>. Enter <code>9.00</code>, then <code>10.00</code>. The receipt should show €0.25 change.</p></section>
+<section><h2>Step 5 · Start another order</h2><p>Insert this block immediately above <code>int orderItems = 0;</code>. Indent the order and checkout code inside the new loop.</p>
+<pre><code>int dayItems = 0;
+double dayTakings = 0.00;
+String anotherOrder = &quot;Y&quot;;
+
+while (anotherOrder.equalsIgnoreCase(&quot;Y&quot;)) {</code></pre>
+<p>Replace <code>// RECORD SALE</code> with these two lines. They run only after an order is paid.</p>
+<pre><code>dayItems += orderItems;
+dayTakings += orderTotal;</code></pre>
+<p>Replace <code>// NEXT ORDER</code> with this block. Its last brace closes the outer loop.</p>
+<pre><code>    System.out.print(&quot;Start another order? (Y/N): &quot;);
+    anotherOrder = keyboard.next();
+
+    while (!anotherOrder.equalsIgnoreCase(&quot;Y&quot;) &amp;&amp; !anotherOrder.equalsIgnoreCase(&quot;N&quot;)) {
+        System.out.print(&quot;Please enter Y or N: &quot;);
+        anotherOrder = keyboard.next();
+    }
+}</code></pre>
+<p>The outer loop starts a fresh order when the cashier enters <code>Y</code>. <code>equalsIgnoreCase</code> accepts either <code>Y</code> or <code>y</code>. Order figures start at zero each time. Day figures are declared outside that loop so they carry over.</p><p><strong>Run it.</strong> Make a sale, enter <code>Y</code>, and check that the next order starts at zero. Complete the second order and enter <code>N</code>.</p></section>
+<section><h2>Step 6 · Print the end-of-day report</h2><p>Replace <code>// CLOSE TILL</code> with the block below. Put it after both order loops, inside <code>main</code>.</p>
+<pre><code>System.out.print(&quot;Show end-of-day report? (Y/N): &quot;);
+String showReport = keyboard.next();
+
+if (showReport.equalsIgnoreCase(&quot;Y&quot;)) {
+    System.out.println(&quot;====== END-OF-DAY REPORT ======&quot;);
+    System.out.printf(&quot;%-16s %8d%n&quot;, &quot;Items sold&quot;, dayItems);
+    System.out.printf(&quot;%-16s %8s%n&quot;, &quot;Total takings&quot;, euros.format(dayTakings));
+}
+System.out.println(&quot;Till closed. See you tomorrow!&quot;);</code></pre>
+<p>Takings add up the order totals. The extra cash handed over is returned as change.</p><p><strong>Run it.</strong> Sell two coffees and one sandwich in the first order and one muffin in the second. Enter <code>N</code> for another order and <code>Y</code> for the report. Expect <strong>4 items and €12.00 in takings</strong>.</p><p>Add your own comments to explain each loop and the switch. Then complete the design, code and testing sections below.</p></section>
+<section aria-labelledby="design">
+<h2 id="design">2. Design</h2>
+<label>Algorithm or pseudocode<textarea name="algorithm" rows="8" placeholder="Show how you take items, check out, repeat orders and close the till."></textarea></label>
+<h3>Data dictionary</h3>
+<p>List the variables and constants you use. Include both the current order figures and the figures that carry over between orders.</p>
+<div class="scroll"><table class="dictionary"><thead><tr><th scope="col">Data type</th><th scope="col">Name</th><th scope="col">Initial value</th><th scope="col">Purpose</th></tr></thead><tbody id="dictionary"></tbody></table></div>
+<button type="button" id="add-row">Add variable</button>
+</section>
+<section aria-labelledby="program">
+<h2 id="program">3. Program code</h2>
+<label>Paste your complete Java program<textarea name="java" class="code" rows="14" spellcheck="false" autocapitalize="off"></textarea></label>
+<label class="check"><input type="checkbox" name="commented"> I commented the menu, product selection, payment, and order loops.</label>
+</section>
+<section aria-labelledby="testing">
+<h2 id="testing">4. Program testing</h2>
+<p>Write the expected result before running each test. Record what actually happened and mark the test as pass or fail.</p>
+<div id="tests"></div>
+</section>
+<section aria-labelledby="submit">
+<h2 id="submit">5. Submission check</h2>
+<label>Which loop controls products in one order? Which loop starts another order?<textarea name="reflection"></textarea></label>
+<label class="check"><input type="checkbox" name="designReady"> I completed the algorithm and data dictionary.</label>
+<label class="check"><input type="checkbox" name="sourceReady"> I included the complete Java program.</label>
+<label class="check"><input type="checkbox" name="testsReady"> I recorded my test results and corrected or explained any failures.</label>
+</section>
+</form>
+</main>
+<script>
+'use strict';
+const form = document.querySelector('#worksheet');
+const status = document.querySelector('#status');
+const storageKey = 'daily-grind-skills-demo-2-v1';
+const dictionary = document.querySelector('#dictionary');
+const draft = document.querySelector('#embedded-draft');
+let state = {};
+try { state = draft ? JSON.parse(draft.textContent) : JSON.parse(localStorage.getItem(storageKey) || '{}'); }
+catch { status.textContent = 'Draft could not be loaded. You can still download a copy.'; }
+
+function addVariable() {
+    const row = dictionary.insertRow();
+    const index = dictionary.rows.length - 1;
+    for (const field of ['Data type', 'Name', 'Initial value', 'Purpose']) {
+        const input = document.createElement('input');
+        input.name = 'variable-' + index + '-' + field;
+        input.setAttribute('aria-label', field + ', variable ' + (index + 1));
+        row.insertCell().append(input);
+    }
+}
+
+const tests = [
+    ['Order and change', 'Add two coffees and one sandwich. Try €9.00, then €10.00.'],
+    ['Invalid code and quantity', 'Enter code 9. Then select a muffin and enter quantity 0, followed by 2.'],
+    ['Two orders and day report', 'Buy two coffees and one sandwich in one order. Start another order and buy one muffin. Close the till and display the report.'],
+    ['Empty order', 'Select checkout before adding any items.']
+];
+
+tests.forEach(([title, scenario], index) => {
+    const block = document.createElement('div');
+    block.className = 'test';
+    block.innerHTML = '<h3>Test ' + (index + 1) + ' · ' + title + '</h3><p>' + scenario + '</p>'
+        + '<div class="grid"><label>Expected result<textarea name="expected-' + index + '"></textarea></label>'
+        + '<label>Actual result<textarea name="actual-' + index + '"></textarea></label></div>'
+        + '<div class="grid"><label>Result<select name="result-' + index + '"><option value="">Not attempted</option><option>Pass</option><option>Fail</option></select></label>'
+        + '<label>Correction or retest notes<input name="retest-' + index + '"></label></div>';
+    document.querySelector('#tests').append(block);
+});
+
+const savedRows = Number.isInteger(state.rows) && state.rows > 0 ? state.rows : 9;
+for (let i = 0; i < savedRows; i++) addVariable();
+for (const field of form.elements) {
+    if (!Object.hasOwn(state.values || {}, field.name)) continue;
+    if (field.type === 'checkbox') field.checked = Boolean(state.values[field.name]);
+    else field.value = state.values[field.name];
+}
+
+function collect() {
+    const values = {};
+    for (const field of form.elements) {
+        if (field.name) values[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+    }
+    return { rows: dictionary.rows.length, values };
+}
+
+function saveDraft() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(collect()));
+        status.textContent = 'Draft saved in this browser.';
+    } catch {
+        status.textContent = 'Draft storage is unavailable. Download a copy to keep your work.';
+    }
+}
+
+form.addEventListener('input', saveDraft);
+form.addEventListener('submit', event => event.preventDefault());
+document.querySelector('#add-row').addEventListener('click', () => {
+    addVariable();
+    saveDraft();
+    dictionary.rows[dictionary.rows.length - 1].querySelector('input').focus();
+});
+
+function preparePrint() {
+    for (const previous of document.querySelectorAll('.print-value')) previous.remove();
+    for (const field of form.querySelectorAll('input:not([type=checkbox]), textarea, select')) {
+        const copy = document.createElement('span');
+        copy.className = 'print-value';
+        if (field.classList.contains('code')) copy.classList.add('code-value');
+        if (field.closest('td')) copy.classList.add('table-value');
+        copy.textContent = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value;
+        field.after(copy);
+    }
+}
+
+window.addEventListener('beforeprint', preparePrint);
+document.querySelector('#print').addEventListener('click', () => window.print());
+document.querySelector('#download').addEventListener('click', () => {
+    const copy = document.documentElement.cloneNode(true);
+    copy.querySelector('#embedded-draft')?.remove();
+    copy.querySelector('#dictionary').replaceChildren();
+    copy.querySelector('#tests').replaceChildren();
+    copy.querySelectorAll('.print-value').forEach(element => element.remove());
+    const data = document.createElement('script');
+    data.type = 'application/json';
+    data.id = 'embedded-draft';
+    data.textContent = JSON.stringify(collect()).replaceAll('<', '\\u003c');
+    copy.querySelector('head').append(data);
+    const url = URL.createObjectURL(new Blob(['<!doctype html>\n', copy.outerHTML], {type:'text/html;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Skills-Demo-1-Part-2-Mock-Cafe-Till-Completed.html';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body>
+</html>
